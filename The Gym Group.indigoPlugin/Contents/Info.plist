@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>The Gym Group</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.durosity.indigoplugin.thegymgroup</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>https://github.com/joestanding/gymgroup-api</string>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1.4.1</string>
+	<key>IwsApiVersion</key>
+	<string>1.0.0</string>
+	<key>PluginVersion</key>
+	<string>1.4.1</string>
+	<key>ServerApiVersion</key>
+	<string>3.4</string>
+	<key>python_requirements</key>
+	<array>
+		<string>requests</string>
+	</array>
+</dict>
+</plist>

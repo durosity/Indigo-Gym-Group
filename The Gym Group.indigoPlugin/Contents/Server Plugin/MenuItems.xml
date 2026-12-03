@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MenuItems>
+	<MenuItem id="showUserInfo">
+		<Name>Show User Profile Info</Name>
+		<CallbackMethod>menuShowUserInfo</CallbackMethod>
+		<ConfigUI>
+			<Field id="accountDevId" type="menu">
+				<Label>Account:</Label>
+				<List class="self" method="getAccountDevices" dynamicReload="true"/>
+			</Field>
+		</ConfigUI>
+	</MenuItem>
+	<MenuItem id="checkGymStatus">
+		<Name>Check Gym Status (Raw Data)</Name>
+		<CallbackMethod>menuCheckGymStatus</CallbackMethod>
+		<ConfigUI>
+			<Field id="accountDevId" type="menu">
+				<Label>Account:</Label>
+				<List class="self" method="getAccountDevices" dynamicReload="true"/>
+			</Field>
+			<Field id="gymUUID" type="menu" defaultValue="_home">
+				<Label>Gym:</Label>
+				<List class="self" method="getGymListWithHome" dynamicReload="true"/>
+			</Field>
+		</ConfigUI>
+	</MenuItem>
+	<MenuItem id="separator1" />
+	<MenuItem id="refreshGymList">
+		<Name>Refresh Gym List</Name>
+		<CallbackMethod>menuRefreshGymList</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="updateAllDevices">
+		<Name>Update All Gym Accounts</Name>
+		<CallbackMethod>menuUpdateAllDevices</CallbackMethod>
+	</MenuItem>
+</MenuItems>

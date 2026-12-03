@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Actions>
+	<Action id="sendStatusRequest" deviceFilter="self">
+		<Name>Send Status Request</Name>
+		<CallbackMethod>actionControlDevice</CallbackMethod>
+	</Action>
+</Actions>

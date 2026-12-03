@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PluginConfig>
+	<SupportURL>https://github.com/durosity/Indigo-Gym-Group</SupportURL>
+	<Field id="pollInterval" type="textfield" defaultValue="5">
+		<Label>Update interval (minutes):</Label>
+		<Description>How often each Gym Account device is polled</Description>
+	</Field>
+	<Field id="showDebugInfo" type="checkbox" defaultValue="false">
+		<Label>Enable debug logging</Label>
+		<Description>Logs detailed request/response information for troubleshooting</Description>
+	</Field>
+	<Field id="instructionText" type="label" fontSize="small">
+		<Label>Login credentials now live on each Gym Account device, not here. Add a Gym Account device (New Device... &gt; The Gym Group) for each account you want to track.</Label>
+	</Field>
+</PluginConfig>

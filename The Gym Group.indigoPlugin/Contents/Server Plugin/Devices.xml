@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Devices>
+	<!-- A Gym Account holds its own login credentials, authenticates
+	     independently, and tracks its home gym. Add one device per account to
+	     track two or more accounts side by side. -->
+	<Device type="custom" id="gymDevice">
+		<Name>Gym Account</Name>
+		<ConfigUI>
+			<Field id="username" type="textfield">
+				<Label>Username:</Label>
+				<Description>The Gym Group account email / username</Description>
+			</Field>
+			<Field id="password" type="textfield" secure="true">
+				<Label>Password:</Label>
+				<Description>The Gym Group account password</Description>
+			</Field>
+			<Field id="enableUpdates" type="checkbox" defaultValue="true">
+				<Label>Enable automatic updates:</Label>
+				<Description>When enabled, this account is polled on the plugin's update interval</Description>
+			</Field>
+			<Field id="instructionText" type="label" fontSize="small" alignWithControl="true">
+				<Label>Each Gym Account logs in with its own credentials and tracks its home gym. Add a second Gym Account device with different credentials to track another account. To track a gym other than your home one, add an "Additional Gym" device and link it to this account.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="authenticated">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Authenticated</TriggerLabel>
+				<ControlPageLabel>Authenticated</ControlPageLabel>
+			</State>
+			<State id="LastUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated</TriggerLabel>
+				<ControlPageLabel>Last Updated</ControlPageLabel>
+			</State>
+			<State id="LastUpdatedDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated Date</TriggerLabel>
+				<ControlPageLabel>Last Updated Date</ControlPageLabel>
+			</State>
+			<State id="LastUpdatedTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated Time</TriggerLabel>
+				<ControlPageLabel>Last Updated Time</ControlPageLabel>
+			</State>
+			<State id="Occupancy">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Occupancy</TriggerLabel>
+				<ControlPageLabel>Occupancy</ControlPageLabel>
+			</State>
+			<State id="OccupancyStr">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Occupancy String</TriggerLabel>
+				<ControlPageLabel>Occupancy</ControlPageLabel>
+			</State>
+			<State id="GymOpen">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Gym Open</TriggerLabel>
+				<ControlPageLabel>Gym Open</ControlPageLabel>
+			</State>
+			<State id="GymName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Gym Name</TriggerLabel>
+				<ControlPageLabel>Gym Name</ControlPageLabel>
+			</State>
+			<State id="Postcode">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Postcode</TriggerLabel>
+				<ControlPageLabel>Postcode</ControlPageLabel>
+			</State>
+			<State id="OpeningStatus">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Opening Status</TriggerLabel>
+				<ControlPageLabel>Opening Status</ControlPageLabel>
+			</State>
+			<State id="OffPeakNow">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Off-Peak Now</TriggerLabel>
+				<ControlPageLabel>Off-Peak Now</ControlPageLabel>
+			</State>
+			<State id="MaxCapacity">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Maximum Capacity</TriggerLabel>
+				<ControlPageLabel>Maximum Capacity</ControlPageLabel>
+			</State>
+			<State id="ClubName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Club Name</TriggerLabel>
+				<ControlPageLabel>Club Name</ControlPageLabel>
+			</State>
+			<State id="membershipType">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Membership Type</TriggerLabel>
+				<ControlPageLabel>Membership Type</ControlPageLabel>
+			</State>
+			<State id="height">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Height (cm)</TriggerLabel>
+				<ControlPageLabel>Height (cm)</ControlPageLabel>
+			</State>
+			<State id="weight">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Weight (kg)</TriggerLabel>
+				<ControlPageLabel>Weight (kg)</ControlPageLabel>
+			</State>
+			<State id="active">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Active</TriggerLabel>
+				<ControlPageLabel>Active</ControlPageLabel>
+			</State>
+			<State id="dateJoined">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Date Joined</TriggerLabel>
+				<ControlPageLabel>Date Joined</ControlPageLabel>
+			</State>
+		</States>
+		<UiDisplayStateId>OccupancyStr</UiDisplayStateId>
+	</Device>
+
+	<!-- An Additional Gym tracks the occupancy of a gym other than an account's
+	     home gym. It has no credentials of its own: it borrows the authenticated
+	     session of the Gym Account it is linked to. -->
+	<Device type="custom" id="additionalGym">
+		<Name>Additional Gym</Name>
+		<ConfigUI>
+			<Field id="accountDevId" type="menu">
+				<Label>Gym account:</Label>
+				<List class="self" method="getAccountDevices" dynamicReload="true"/>
+				<Description>The Gym Account whose login is used to query this gym</Description>
+			</Field>
+			<Field id="gymUUID" type="menu">
+				<Label>Gym:</Label>
+				<List class="self" method="getGymList" dynamicReload="true"/>
+				<Description>The gym to track</Description>
+			</Field>
+			<Field id="enableUpdates" type="checkbox" defaultValue="true">
+				<Label>Enable automatic updates:</Label>
+				<Description>When enabled, this gym is polled on the plugin's update interval</Description>
+			</Field>
+			<Field id="instructionText" type="label" fontSize="small" alignWithControl="true">
+				<Label>The gym list comes straight from The Gym Group. If a newly opened gym is missing, use "Refresh Gym List" from the plugin menu.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="LastUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated</TriggerLabel>
+				<ControlPageLabel>Last Updated</ControlPageLabel>
+			</State>
+			<State id="LastUpdatedDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated Date</TriggerLabel>
+				<ControlPageLabel>Last Updated Date</ControlPageLabel>
+			</State>
+			<State id="LastUpdatedTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated Time</TriggerLabel>
+				<ControlPageLabel>Last Updated Time</ControlPageLabel>
+			</State>
+			<State id="Occupancy">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Occupancy</TriggerLabel>
+				<ControlPageLabel>Occupancy</ControlPageLabel>
+			</State>
+			<State id="OccupancyStr">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Occupancy String</TriggerLabel>
+				<ControlPageLabel>Occupancy</ControlPageLabel>
+			</State>
+			<State id="GymOpen">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Gym Open</TriggerLabel>
+				<ControlPageLabel>Gym Open</ControlPageLabel>
+			</State>
+			<State id="GymName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Gym Name</TriggerLabel>
+				<ControlPageLabel>Gym Name</ControlPageLabel>
+			</State>
+			<State id="Postcode">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Postcode</TriggerLabel>
+				<ControlPageLabel>Postcode</ControlPageLabel>
+			</State>
+			<State id="OpeningStatus">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Opening Status</TriggerLabel>
+				<ControlPageLabel>Opening Status</ControlPageLabel>
+			</State>
+			<State id="OffPeakNow">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Off-Peak Now</TriggerLabel>
+				<ControlPageLabel>Off-Peak Now</ControlPageLabel>
+			</State>
+			<State id="MaxCapacity">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Maximum Capacity</TriggerLabel>
+				<ControlPageLabel>Maximum Capacity</ControlPageLabel>
+			</State>
+		</States>
+		<UiDisplayStateId>OccupancyStr</UiDisplayStateId>
+	</Device>
+</Devices>
